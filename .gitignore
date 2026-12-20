@@ -1,0 +1,13 @@
+# worktrees de trabajo
+.claude/worktrees/
+# productos de compilación del kernel
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+*.order
