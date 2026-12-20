@@ -157,6 +157,21 @@ El historial de git separa la fuente original de `btusb.c` del parche:
   (`--solo-descargar`, con y sin `--ultima`); el paso final es ese mismo instalador, que no se
   volvió a ejecutar para no tocar un wifi que funciona.
 
+## Estado en Ubuntu
+
+La falla del Bluetooth está reportada a Ubuntu desde junio de 2026 en el
+[bug #2157012](https://bugs.launchpad.net/bugs/2157012) y sigue abierta. El
+parche oficial es el commit `51c4173b89fe` del kernel Linux, incluido desde la
+versión 7.1. Cuando Ubuntu lo incorpore a su kernel 7.0, el paquete de
+`bluetooth/` deja de hacer falta.
+
+## Cómo se hizo
+
+El diagnóstico, los scripts y esta guía se hicieron con ayuda de una IA
+(Claude Code, de Anthropic) y se verificaron en el equipo real. Cada dato
+sale de un comando ejecutado en este portátil o de la fuente del kernel, y la
+sección *Qué se probó y qué no* dice dónde termina esa verificación.
+
 ## Autor
 
 Jhon Mario Cano Torres — [@MariusDscientist](https://github.com/MariusDscientist)

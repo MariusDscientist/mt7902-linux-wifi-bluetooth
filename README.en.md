@@ -131,6 +131,20 @@ go to `updates/dkms/`, which takes precedence.
 - **Secure Boot:** it is off on this machine, so those instructions
   ([docs/problemas.md](docs/problemas.md)) are untested.
 
+## Status in Ubuntu
+
+The Bluetooth failure has been reported to Ubuntu since June 2026 as
+[bug #2157012](https://bugs.launchpad.net/bugs/2157012) and is still open. The
+upstream fix is Linux commit `51c4173b89fe`, included since 7.1. Once Ubuntu
+picks it up for its 7.0 kernel, the `bluetooth/` package is no longer needed.
+
+## How this was made
+
+The diagnosis, the scripts and this guide were made with the help of an AI
+(Claude Code, by Anthropic) and verified on the real machine. Every fact comes
+from a command run on this laptop or from the kernel source, and *What was and
+was not tested* says where that verification ends.
+
 ## Author
 
 Jhon Mario Cano Torres — [@MariusDscientist](https://github.com/MariusDscientist)
