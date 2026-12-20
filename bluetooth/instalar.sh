@@ -29,6 +29,15 @@ if [ ! -d "/lib/modules/${KVER}/build" ]; then
 	exit 1
 fi
 
+# btmtk pide este archivo al arrancar el adaptador. No viene en el paquete
+# linux-firmware de Ubuntu 24.04; lo deja el instalador del wifi (mt76).
+FIRMWARE="/lib/firmware/mediatek/BT_RAM_CODE_MT7902_1_1_hdr.bin"
+if [ ! -e "${FIRMWARE}" ] && [ ! -e "${FIRMWARE}.zst" ]; then
+	echo "Falta el firmware ${FIRMWARE}" >&2
+	echo "Instalar primero el wifi (ver ../wifi/README.md) o copiar ese archivo." >&2
+	exit 1
+fi
+
 echo "[1/5] Copiando la fuente a ${DESTINO}"
 if dkms status -m "${NOMBRE}" -v "${VERSION}" 2>/dev/null | grep -q "${NOMBRE}"; then
 	dkms remove -m "${NOMBRE}" -v "${VERSION}" --all >/dev/null 2>&1 || true
