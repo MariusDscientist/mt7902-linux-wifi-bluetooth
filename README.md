@@ -1,5 +1,7 @@
 # MediaTek MT7902 en Linux: wifi y Bluetooth
 
+**English:** [README.en.md](README.en.md)
+
 Cómo dejar funcionando el wifi y el Bluetooth de un portátil con la tarjeta
 **MediaTek MT7902** (módulo AzureWave) en Ubuntu, cuando el sistema recién
 instalado no ve ninguno de los dos.
@@ -38,7 +40,12 @@ El orden importa: **primero el wifi**. Su instalador es el que copia a
    sudo apt install git dkms build-essential iw bluez linux-headers-$(uname -r)
    ```
 
-3. **Este repositorio**, en cualquier carpeta. En esta guía, `~/src/mt7902-linux`.
+3. **Este repositorio:**
+
+   ```sh
+   git clone https://github.com/MariusDscientist/mt7902-linux-wifi-bluetooth.git
+   cd mt7902-linux-wifi-bluetooth
+   ```
 
 ## Pasos
 
@@ -149,6 +156,15 @@ El historial de git separa la fuente original de `btusb.c` del parche:
   `morrownr/mt76` y sigue en uso. De `wifi/instalar.sh` se probó la descarga
   (`--solo-descargar`, con y sin `--ultima`); el paso final es ese mismo instalador, que no se
   volvió a ejecutar para no tocar un wifi que funciona.
+
+## Autor
+
+Jhon Mario Cano Torres — [@MariusDscientist](https://github.com/MariusDscientist)
+
+Si te sirvió, una estrella al repositorio ayuda a que otros lo encuentren. Si
+en tu equipo algo sale distinto (otro ID USB, otro kernel), abre un *issue*
+con la salida de `./diagnostico.sh`, quitando la dirección del Bluetooth y el
+nombre de tu red.
 
 ## Créditos y licencia
 
