@@ -62,7 +62,8 @@ if command -v hciconfig >/dev/null 2>&1; then
 fi
 dmesg | grep -i "bluetooth: hci0" | tail -5 || true
 
-DIR="$(cat /sys/class/bluetooth/hci0/address 2>/dev/null || true)"
+# sysfs no publica la dirección del adaptador; se lee de hciconfig.
+DIR="$(hciconfig hci0 2>/dev/null | sed -n 's/.*BD Address: \([0-9A-Fa-f:]*\).*/\1/p')"
 if [ -n "${DIR}" ] && [ "${DIR}" != "00:00:00:00:00:00" ]; then
 	echo "Listo: el adaptador responde con la dirección ${DIR}."
 else
