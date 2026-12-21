@@ -95,6 +95,27 @@ Listo: el adaptador responde con la dirección XX:XX:XX:XX:XX:XX.
 Las dos secciones deben terminar en `=> Wifi funcionando` y
 `=> Bluetooth funcionando`.
 
+## Limitación conocida: audio Bluetooth con wifi de 2,4 GHz
+
+Esta tarjeta tiene **una sola antena** para wifi y Bluetooth. Con el wifi en
+una red de **5 GHz** los dos conviven sin problema. Con el wifi en **2,4 GHz**,
+reproducir audio por Bluetooth deja el wifi casi sin servicio:
+
+| Con audio Bluetooth sonando | Wifi en 2,4 GHz | Wifi en 5 GHz |
+| --- | --- | --- |
+| Descarga | 0,7 a 2,5 Mbit/s | 44 a 50 Mbit/s |
+| Paquetes perdidos hacia el router | 0 a 27 % | 0 % |
+| Conectarse a la red | Falla mientras suena | Normal |
+
+**Solución: conectar el wifi a una red de 5 GHz.** El Bluetooth solo usa la
+banda de 2,4 GHz, así que dejan de competir. Si no hay 5 GHz disponible, las
+salidas son un adaptador Bluetooth USB (trae su propia antena) o audio por
+cable. El detalle y lo que se probó sin éxito están en
+[docs/problemas.md](docs/problemas.md#audio-bluetooth-y-wifi-de-24-ghz).
+
+Usos ligeros del Bluetooth (tener el celular emparejado, pasar un archivo) sí
+funcionaron en 2,4 GHz.
+
 ## Qué queda instalado en el sistema
 
 | Dónde | Qué | Lo pone |
@@ -151,7 +172,11 @@ El historial de git separa la fuente original de `btusb.c` del parche:
 ## Qué se probó y qué no
 
 - **Bluetooth:** todo lo de `bluetooth/` se ejecutó en este equipo el
-  2026-12-20: instalación, carga del firmware, búsqueda de dispositivos.
+  2026-12-20: instalación, carga del firmware y búsqueda de dispositivos.
+  Después se probó con dispositivos reales: emparejar un celular, recibir una
+  foto de 3,4 MB (llegó íntegra) y reproducir audio en un parlante (A2DP).
+- **Sin probar:** micrófono por Bluetooth, mouse o teclado Bluetooth,
+  suspender y reanudar, y que el Bluetooth arranque solo tras reiniciar.
 - **Wifi:** el driver se instaló el 2026-11-12 con el instalador de
   `morrownr/mt76` y sigue en uso. De `wifi/instalar.sh` se probó la descarga
   (`--solo-descargar`, con y sin `--ultima`); el paso final es ese mismo instalador, que no se

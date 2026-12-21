@@ -105,6 +105,13 @@ Bluetooth: hci0: Failed to read MSFT supported features (-56)
 Bluetooth: hci0: AOSP quality report is not supported
 ```
 
+## Limitación: audio con wifi de 2,4 GHz
+
+El wifi y el Bluetooth comparten una sola antena. Con el wifi en 2,4 GHz,
+reproducir audio por Bluetooth lo deja casi sin servicio; con el wifi en
+5 GHz conviven bien. Detalle y mediciones en
+[../docs/problemas.md](../docs/problemas.md#audio-bluetooth-y-wifi-de-24-ghz).
+
 ## Desinstalar
 
 ```sh

@@ -89,6 +89,62 @@ Ese archivo es lo que pide el mantenedor en
 
 ## Bluetooth
 
+### Audio Bluetooth y wifi de 2,4 GHz
+
+**Síntoma:** al reproducir audio en un parlante o audífonos Bluetooth, el
+wifi se pone muy lento o deja de cargar páginas, y si se intenta conectar a
+la red mientras suena, no conecta. Al apagar el Bluetooth o pausar el audio,
+el wifi vuelve enseguida.
+
+**Solución:** conectar el wifi a una red de **5 GHz**. La tarjeta la soporta.
+
+**Por qué:** la tarjeta tiene una sola antena (`iw phy` informa una sola
+cadena, `TX 0x1 RX 0x1`) que comparten el wifi y el Bluetooth, y el Bluetooth
+trabaja en 2,4 GHz. En esa banda tienen que turnarse, y el audio es un flujo
+continuo que casi no deja turnos al wifi. El código del driver `mt7921` no
+tiene ninguna configuración de convivencia con Bluetooth, así que el reparto
+queda en lo que haga el chip por defecto. Con Windows, en este mismo equipo,
+el problema no se presentaba; por eso se atribuye al driver y no al hardware,
+aunque esa parte no está demostrada.
+
+**Mediciones** (2026-12-20, parlante por A2DP sonando todo el tiempo, red en
+el canal de 2437 MHz, con 19 redes vecinas visibles en 2,4 GHz):
+
+| | 2,4 GHz, ahorro de energía activado | 2,4 GHz, ahorro apagado | 5 GHz |
+| --- | --- | --- | --- |
+| Descarga (Mbit/s) | 1,6 · 2,0 · 1,0 | 0,7 · 0,9 · 2,5 | 50 · 44 |
+| Paquetes perdidos al router | 0 % · 15 % · 0 % | 5 % · 0 % · 5 % | 0 % · 0 % |
+| Peor demora al router (s) | 0,3 · 1,1 · 0,8 | 0,6 · 0,5 · 0,3 | 0,3 · 0,4 |
+
+Cada valor es una muestra de unos 30 segundos: 40 pings al router y una
+descarga de 3 MB. Son pocas muestras y varían mucho (una séptima en 2,4 GHz
+dio 29 Mbit/s con 27 % de pérdida), así que sirven como orden de magnitud.
+
+Además, conectarse a la red de 2,4 GHz con el audio sonando falló las tres
+veces que se intentó (`authentication with ... timed out`); la tercera solo
+conectó al pausar el audio.
+
+**Lo que no sirvió:** apagar el ahorro de energía del wifi
+(`iw dev wlp2s0 set power_save off`). No hay diferencia que se distinga del
+ruido.
+
+**Lo que no se midió:** la misma red de 2,4 GHz sin audio, que sería la
+referencia para saber cuánto de la lentitud es del Bluetooth y cuánto de la
+saturación de la banda. Tampoco se probó un códec de audio más liviano.
+
+**Si no hay red de 5 GHz:** un adaptador Bluetooth USB, que trae su propia
+antena, o audio por cable. Los usos ligeros del Bluetooth sí funcionaron en
+2,4 GHz: con el celular emparejado el wifi siguió funcionando, y una foto de
+3,4 MB llegó completa, aunque despacio (73 segundos).
+
+**Para medirlo en otro equipo**, con el audio sonando:
+
+```sh
+iw dev wlp2s0 link | grep -E "freq|tx bitrate"
+ping -c 40 -i 0.25 -q "$(ip route | awk '/default/{print $3; exit}')"
+curl -s -o /dev/null -w '%{speed_download}\n' 'https://speed.cloudflare.com/__down?bytes=3000000'
+```
+
 ### `hci0` con dirección `00:00:00:00:00:00`
 
 El firmware no cargó. En orden:

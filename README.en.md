@@ -95,6 +95,26 @@ Notes:
   `HCI Enhanced Setup Synchronous Connection command is advertised, but not supported`,
   `Failed to read MSFT supported features (-56)`.
 
+## Known limitation: Bluetooth audio with 2.4 GHz Wi-Fi
+
+This card has a **single antenna** shared by Wi-Fi and Bluetooth. With Wi-Fi
+on a **5 GHz** network both work together fine. With Wi-Fi on **2.4 GHz**,
+playing Bluetooth audio leaves the Wi-Fi almost unusable:
+
+| While Bluetooth audio is playing | Wi-Fi on 2.4 GHz | Wi-Fi on 5 GHz |
+| --- | --- | --- |
+| Download | 0.7 to 2.5 Mbit/s | 44 to 50 Mbit/s |
+| Packet loss to the router | 0 to 27 % | 0 % |
+| Associating with the network | Fails while audio plays | Normal |
+
+**Fix: connect Wi-Fi to a 5 GHz network.** Bluetooth only uses the 2.4 GHz
+band, so they stop competing. Without 5 GHz, the options are a USB Bluetooth
+adapter (it has its own antenna) or wired audio. Turning Wi-Fi power save off
+did not help. Measurements and details (in Spanish):
+[docs/problemas.md](docs/problemas.md#audio-bluetooth-y-wifi-de-24-ghz).
+
+Light Bluetooth use (a paired phone, a file transfer) did work on 2.4 GHz.
+
 ## Which kernels
 
 | Kernel | Wi-Fi (`mt76`) | Bluetooth (this package) |
@@ -124,7 +144,11 @@ go to `updates/dkms/`, which takes precedence.
 ## What was and was not tested
 
 - **Bluetooth:** everything under `bluetooth/` was run on this machine on
-  2026-12-20: install, firmware load, device scan.
+  2026-12-20: install, firmware load, device scan. Then with real devices:
+  pairing a phone, receiving a 3.4 MB photo (intact) and A2DP audio to a
+  speaker.
+- **Not tested:** Bluetooth microphone, Bluetooth mouse or keyboard,
+  suspend/resume, and Bluetooth coming up by itself after a reboot.
 - **Wi-Fi:** the driver was installed on 2026-11-12 with the `morrownr/mt76`
   installer and is still in use. For `wifi/instalar.sh` only the download was
   tested; its last step is that same installer.
